@@ -6,3 +6,14 @@ inference.py: migración completa a redis.asyncio para no bloquear el event loop
 data_logger.py: flush del búfer en finally al detener el proceso, datetime.now(timezone.utc) y registro de errores en lugar de except: pass.
 
 Credenciales: lectura vía os.getenv(...) en el arranque y shared_adapters.py para facilitar su sustitución por secretos de entorno.
+
+
+Sí, exacto. Una vez ejecutas las celdas 1 a 8, el sistema queda corriendo en segundo plano (nohup) y ya puedes abrir la URL que te imprime la Celda 8.
+
+Las celdas 9, 10 y 11 son opcionales o posteriores según lo que quieras hacer:
+
+Celda 9 (train_model.py): ejecútala después de que data_logger.py lleve un rato capturando ticks en hft_datalake.csv (mínimo 150 filas, aunque conviene esperar unos minutos para tener más datos). Cuando termine, inference.py recargará modelo_hft.pth automáticamente sin detener el dashboard.
+
+Celda 10 (Monitor y respaldo automático): ejecútala cuando quieras dejar el notebook vigilando los procesos, los ticks acumulados y respaldando periódicamente a Google Drive. Como tiene un bucle infinito (while True), ocupa la ejecución activa de Colab mientras esté corriendo (aunque el dashboard sigue funcionando en su pestaña); para detenerla sin tumbar el sistema, usa el botón de Stop (Ctrl+C) en esa celda.
+
+Celda 11 (Diagnóstico y respaldo manual): ejecútala solo cuando necesites revisar los logs (backend.log, logger.log, ai_engine.log), confirmar que los 3 procesos siguen vivos o forzar una copia inmediata de los archivos a Drive (por ejemplo, si detuviste la Celda 10).
