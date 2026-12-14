@@ -6,8 +6,7 @@ inference.py: migración completa a redis.asyncio para no bloquear el event loop
 data_logger.py: flush del búfer en finally al detener el proceso, datetime.now(timezone.utc) y registro de errores en lugar de except: pass.
 
 Credenciales: lectura vía os.getenv(...) en el arranque y shared_adapters.py para facilitar su sustitución por secretos de entorno.
-
-
+->>>>>>>>>>>>>>>>>>>>>>>>><<<<<<<<<<<<<<<<<<<
 Sí, exacto. Una vez ejecutas las celdas 1 a 8, el sistema queda corriendo en segundo plano (nohup) y ya puedes abrir la URL que te imprime la Celda 8.
 
 Las celdas 9, 10 y 11 son opcionales o posteriores según lo que quieras hacer:
