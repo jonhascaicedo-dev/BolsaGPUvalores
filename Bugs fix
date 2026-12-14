@@ -1,0 +1,8 @@
+Resumen de lo corregido en el script completo
+backend_services.py: try/except dentro de rx_sigs() para que un mensaje malformado no mate la tarea, validación de precios y símbolos, prevención de salto de CVD en el primer tick, y sin doble json.loads en hft_microflow.
+
+inference.py: migración completa a redis.asyncio para no bloquear el event loop, actualización de t_master solo cuando llegan ticks nuevos (dirty_ticks), cálculo de "prob" coherente con la acción (1.0 - p_up en VENDER), y uso de micro_st[sym]["imb"] como sesgo moderado en el ev.
+
+data_logger.py: flush del búfer en finally al detener el proceso, datetime.now(timezone.utc) y registro de errores en lugar de except: pass.
+
+Credenciales: lectura vía os.getenv(...) en el arranque y shared_adapters.py para facilitar su sustitución por secretos de entorno.
